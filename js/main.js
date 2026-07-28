@@ -1063,7 +1063,7 @@ function initScrollLinkedFlyingLogoComponent() {
     const fRect = footerLogoImg ? footerLogoImg.getBoundingClientRect() : null;
 
     const p0 = {
-      x: hRect ? hRect.left + hRect.width / 2 : 55,
+      x: hRect ? hRect.left + hRect.width / 2 : 45,
       y: hRect ? hRect.top + hRect.height / 2 : 35
     };
 
@@ -1072,9 +1072,10 @@ function initScrollLinkedFlyingLogoComponent() {
       y: fRect ? fRect.top + fRect.height / 2 : vh - 50
     };
 
-    // Responsive intermediate S-curve levitation points
-    const p1 = { x: vw > 768 ? vw * 0.82 : vw * 0.75, y: vh * 0.32 };
-    const p2 = { x: vw > 768 ? vw * 0.18 : vw * 0.25, y: vh * 0.65 };
+    // Mobile-optimized screen margin bounds for S-curve levitation
+    const isMobile = vw <= 768;
+    const p1 = { x: isMobile ? Math.min(vw - 45, vw * 0.74) : vw * 0.82, y: vh * 0.32 };
+    const p2 = { x: isMobile ? Math.max(45, vw * 0.26) : vw * 0.18, y: vh * 0.65 };
 
     return getCubicBezierPoint(t, p0, p1, p2, p3);
   }
@@ -1086,12 +1087,13 @@ function initScrollLinkedFlyingLogoComponent() {
     const currentScrollY = window.scrollY;
     targetProgress = Math.min(Math.max(currentScrollY / totalScrollable, 0), 1);
 
-    // Smooth progress interpolation (LERP)
-    currentProgress += (targetProgress - currentProgress) * 0.15;
+    // Faster LERP interpolation on mobile touch scroll for zero-lag tracking
+    const lerpFactor = window.innerWidth <= 768 ? 0.26 : 0.16;
+    currentProgress += (targetProgress - currentProgress) * lerpFactor;
 
     // Calculate scroll velocity for 3D banking
     const scrollDelta = currentScrollY - lastScrollY;
-    smoothVelocity += (scrollDelta - smoothVelocity) * 0.2;
+    smoothVelocity += (scrollDelta - smoothVelocity) * 0.22;
     lastScrollY = currentScrollY;
 
     const headerLogoImg = document.querySelector('#headerBrandLogo .brand-logo-img');
@@ -1116,10 +1118,11 @@ function initScrollLinkedFlyingLogoComponent() {
 
     const pos = getBezierCoords(currentProgress);
 
-    // Bank tilt based on scroll velocity & turning
-    const bankTilt = Math.min(Math.max(smoothVelocity * 0.6, -32), 32);
+    // Smooth mobile touch banking limit (24deg max on mobile, 32deg on desktop)
+    const maxBank = window.innerWidth <= 768 ? 24 : 32;
+    const bankTilt = Math.min(Math.max(smoothVelocity * 0.5, -maxBank), maxBank);
 
-    // Responsive center offset (16px on mobile <=768px, 19px on desktop)
+    // Position exact center of flying logo (16px offset on mobile <=768px, 19px on desktop)
     const halfOffset = window.innerWidth <= 768 ? 16 : 19;
     plane.style.transform = `translate3d(${pos.x - halfOffset}px, ${pos.y - halfOffset}px, 0px) rotate(${pos.angle + 45}deg) rotateY(${bankTilt}deg) perspective(800px)`;
 
@@ -1142,7 +1145,7 @@ function initScrollLinkedFlyingLogoComponent() {
     const headerImg = document.querySelector('#headerBrandLogo .brand-logo-img');
     if (headerImg && window.scrollY < 30) {
       headerImg.style.transition = 'none';
-      headerImg.style.transform = 'translate3d(-20px, -20px, 0) scale(0.6) rotate(-20deg)';
+      headerImg.style.transform = 'translate3d(-15px, -15px, 0) scale(0.7) rotate(-15deg)';
       headerImg.style.opacity = '0.3';
 
       setTimeout(() => {
@@ -1156,5 +1159,7 @@ function initScrollLinkedFlyingLogoComponent() {
   playEntranceTakeoff();
   requestUpdate();
   window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('touchmove', requestUpdate, { passive: true });
+  window.addEventListener('touchstart', requestUpdate, { passive: true });
   window.addEventListener('resize', requestUpdate);
 }
