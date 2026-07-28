@@ -1933,7 +1933,13 @@ img {
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: reduce), (max-width: 768px) {
+@media (max-width: 768px) {
+  .scroll-flying-plane {
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .scroll-flight-container {
     display: none !important;
   }

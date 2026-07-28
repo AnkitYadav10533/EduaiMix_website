@@ -1119,8 +1119,9 @@ function initScrollLinkedFlyingLogoComponent() {
     // Bank tilt based on scroll velocity & turning
     const bankTilt = Math.min(Math.max(smoothVelocity * 0.6, -32), 32);
 
-    // Position exact center of 38px flying logo right on Bezier coordinate
-    plane.style.transform = `translate3d(${pos.x - 19}px, ${pos.y - 19}px, 0px) rotate(${pos.angle + 45}deg) rotateY(${bankTilt}deg) perspective(800px)`;
+    // Responsive center offset (16px on mobile <=768px, 19px on desktop)
+    const halfOffset = window.innerWidth <= 768 ? 16 : 19;
+    plane.style.transform = `translate3d(${pos.x - halfOffset}px, ${pos.y - halfOffset}px, 0px) rotate(${pos.angle + 45}deg) rotateY(${bankTilt}deg) perspective(800px)`;
 
     if (Math.abs(targetProgress - currentProgress) > 0.0001 || Math.abs(smoothVelocity) > 0.1) {
       requestAnimationFrame(updateFlight);
