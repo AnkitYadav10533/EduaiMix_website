@@ -1017,14 +1017,14 @@ function showToast(message) {
 }
 
 /* ==========================================================================
-   3D Scroll-Linked Flying Logo Component (Plane Only - Zero Lines / Traces)
+   3D Scroll-Linked Flying Logo Component
    ========================================================================== */
 function initScrollLinkedFlyingLogoComponent() {
   const plane = document.getElementById('scrollFlyingPlane');
   if (!plane) return;
 
-  // Respect reduced motion & small screens
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 768) {
+  // Respect reduced motion preference
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return;
   }
 
@@ -1072,9 +1072,9 @@ function initScrollLinkedFlyingLogoComponent() {
       y: fRect ? fRect.top + fRect.height / 2 : vh - 50
     };
 
-    // Intermediate S-curve levitation points
-    const p1 = { x: vw * 0.82, y: vh * 0.32 };
-    const p2 = { x: vw * 0.18, y: vh * 0.65 };
+    // Responsive intermediate S-curve levitation points
+    const p1 = { x: vw > 768 ? vw * 0.82 : vw * 0.75, y: vh * 0.32 };
+    const p2 = { x: vw > 768 ? vw * 0.18 : vw * 0.25, y: vh * 0.65 };
 
     return getCubicBezierPoint(t, p0, p1, p2, p3);
   }
@@ -1094,10 +1094,6 @@ function initScrollLinkedFlyingLogoComponent() {
     smoothVelocity += (scrollDelta - smoothVelocity) * 0.2;
     lastScrollY = currentScrollY;
 
-    // Bidirectional Logo Handoff State Machine:
-    // 1. At Top (currentScrollY <= 10): Upper header logo fitted & solid, plane hidden.
-    // 2. In Flight (10 < currentScrollY & currentProgress < 0.97): Plane gliding, both static logos hidden.
-    // 3. At Bottom (currentProgress >= 0.97): Bottom footer logo fitted & solid, plane hidden.
     const headerLogoImg = document.querySelector('#headerBrandLogo .brand-logo-img');
     const footerLogoImg = document.querySelector('#footerBrandLogo .brand-logo-img');
 
@@ -1105,8 +1101,8 @@ function initScrollLinkedFlyingLogoComponent() {
       // Fitted into upper header logo
       plane.classList.remove('active');
       if (headerLogoImg) headerLogoImg.style.opacity = '1';
-      if (footerLogoImg) footerLogoImg.style.opacity = '0';
-    } else if (currentProgress >= 0.97) {
+      if (footerLogoImg) footerLogoImg.style.opacity = '1';
+    } else if (currentProgress >= 0.96) {
       // Fitted into bottom footer logo
       plane.classList.remove('active');
       if (headerLogoImg) headerLogoImg.style.opacity = '0';
@@ -1115,7 +1111,7 @@ function initScrollLinkedFlyingLogoComponent() {
       // Gliding in flight between upper logo and bottom logo
       plane.classList.add('active');
       if (headerLogoImg) headerLogoImg.style.opacity = '0';
-      if (footerLogoImg) footerLogoImg.style.opacity = '0';
+      if (footerLogoImg) footerLogoImg.style.opacity = '1';
     }
 
     const pos = getBezierCoords(currentProgress);
@@ -1123,7 +1119,7 @@ function initScrollLinkedFlyingLogoComponent() {
     // Bank tilt based on scroll velocity & turning
     const bankTilt = Math.min(Math.max(smoothVelocity * 0.6, -32), 32);
 
-    // Position exact center of 38px flying logo right on Bezier coordinate (Zero merging or ghosting)
+    // Position exact center of 38px flying logo right on Bezier coordinate
     plane.style.transform = `translate3d(${pos.x - 19}px, ${pos.y - 19}px, 0px) rotate(${pos.angle + 45}deg) rotateY(${bankTilt}deg) perspective(800px)`;
 
     if (Math.abs(targetProgress - currentProgress) > 0.0001 || Math.abs(smoothVelocity) > 0.1) {
@@ -1157,6 +1153,7 @@ function initScrollLinkedFlyingLogoComponent() {
   }
 
   playEntranceTakeoff();
+  requestUpdate();
   window.addEventListener('scroll', requestUpdate, { passive: true });
   window.addEventListener('resize', requestUpdate);
 }
