@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>EudaiMix — We Build Software That Solves Real-World Problems</title>
+  <meta name="description" content="EudaiMix is an artificial intelligence and computer science engineering studio building scalable intelligent systems, high-performance web applications, and intuitive user experiences.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 3D Scroll-Linked Flying Logo Overlay (Plane Only) -->
+  <div class="scroll-flight-container" id="scrollFlightContainer" aria-hidden="true">
+    <img src="assets/eudaimix_logo_icon_clean.png" alt="Flying Logo" class="scroll-flying-plane" id="scrollFlyingPlane">
+  </div>
+
+  <!-- ==========================================================================
+       Header / Navigation
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo" id="headerBrandLogo">
+        <img src="assets/eudaimix_logo_icon_clean.png" alt="EudaiMix Logo" class="brand-logo-img">
+        <div class="brand-text-wrap">
+          <span class="brand-name">EudaiMix</span>
+          <span class="brand-subtext">SINCE 2026</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#work" class="nav-link active">Work</a></li>
+          <li><a href="#approach" class="nav-link">About Us</a></li>
+          <li><a href="team.html" class="nav-link">People</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="btn-primary trigger-build-modal" id="headerCtaBtn">
+        Let's Build Together
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <ul class="mobile-drawer-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#approach">About Us</a></li>
+      <li><a href="team.html">People</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="btn-primary trigger-build-modal" style="width: 100%;">
+      Let's Build Together →
+    </button>
+  </div>
+
+  <main>
+    <!-- ==========================================================================
+         Hero Section
+         ========================================================================== -->
+    <section class="hero-section" id="heroSection">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span>✦ Artificial Intelligence & Systems Studio</span>
+            </div>
+            
+            <h1 class="hero-title">
+              We build software that<br>
+              <span class="highlight-orange">solves real-world problems.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Eudaimix crafts high-performance AI architectures, low-latency cloud infrastructure, and intuitive user experiences designed to scale.
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn-primary trigger-build-modal" id="heroCtaBtn">
+                Let's Build Together
+                <span class="btn-arrow">→</span>
+              </button>
+
+              <button class="btn-play trigger-action-demo" id="heroDemoBtn">
+                <span class="play-icon-wrap">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </span>
+                See How We Work
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual-wrap">
+            <!-- Background scenery glass sculpture artwork -->
+          </div>
+        </div>
+
+        <!-- Hero Feature Bar -->
+        <div class="feature-bar" id="featureBar">
+          <div class="feature-item">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+              <path d="M2 12h20"></path>
+            </svg>
+            <div class="feature-text">
+              <h4>Multi-Agent AI</h4>
+              <p>Autonomous LLM orchestration & workflows.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <div class="feature-text">
+              <h4>Real-time RAG</h4>
+              <p>Sub-15ms vector database search memory.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <div class="feature-text">
+              <h4>Distributed Scale</h4>
+              <p>Low-latency GPU cluster pipelines.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <div class="feature-text">
+              <h4>Zero-Trust Security</h4>
+              <p>Confidential computing & data privacy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Featured Work Section
+         ========================================================================== -->
+    <section class="section-work" id="work">
+      <div class="container">
+        <div class="work-header">
+          <div>
+            <span class="category-tag">FEATURED WORK</span>
+            <h2 class="work-title">Engineering Solutions That Scale</h2>
+          </div>
+
+          <p class="work-subtitle">
+            From multimodal AI deepfake verification engines (SACHAI) to real-time RAG neural pipelines, explore how we transform complex computational challenges into production software.
+          </p>
+
+          <div class="work-controls">
+            <button class="btn-arrow-icon" id="prevWorkBtn" aria-label="Previous work item">←</button>
+            <button class="btn-arrow-icon" id="nextWorkBtn" aria-label="Next work item">→</button>
+          </div>
+        </div>
+
+        <!-- Project Category Filter Bar -->
+        <div class="work-filter-bar" id="workFilterBar">
+          <button class="project-filter-btn active" data-filter="all">All Projects</button>
+          <button class="project-filter-btn" data-filter="ai">AI & ML</button>
+          <button class="project-filter-btn" data-filter="security">Security & Web3</button>
+          <button class="project-filter-btn" data-filter="web">Web & DevTools</button>
+          <button class="project-filter-btn" data-filter="health">Health & Finance</button>
+        </div>
+
+        <div class="work-grid" id="workGrid">
+          <!-- Dynamic Project Cards Rendered by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Our Approach Section (Interactive 4-Layer Architecture Stack)
+         ========================================================================== -->
+    <section class="section-approach" id="approach">
+      <div class="container">
+        <div class="approach-grid">
+          <div class="approach-content">
+            <span class="category-tag">OUR APPROACH</span>
+            <h2 class="approach-title">Rigorously Engineered From Concept to Code</h2>
+            <p class="approach-subtitle">
+              We combine deep theoretical computer science research with battle-tested software engineering to build resilient systems.
+            </p>
+
+            <div class="approach-list">
+              <div class="approach-item">
+                <div class="approach-icon-wrap">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <div class="approach-info">
+                  <h4>End-to-End System Ownership</h4>
+                  <p>We design the full stack—from low-level GPU kernels to sleek user interfaces.</p>
+                </div>
+              </div>
+
+              <div class="approach-item">
+                <div class="approach-icon-wrap">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <div class="approach-info">
+                  <h4>Performance & Latency Benchmarking</h4>
+                  <p>Continuous automated stress testing ensures reliable performance under peak traffic loads.</p>
+                </div>
+              </div>
+
+              <div class="approach-item">
+                <div class="approach-icon-wrap">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <div class="approach-info">
+                  <h4>Human-Centered Interface Design</h4>
+                  <p>Complex AI capabilities presented through clean, intuitive, and accessible user interfaces.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 4-Layer Architecture Stack Visual -->
+          <div class="stack-visual-container">
+            <div class="stack-labels">
+              <div class="stack-label-pill" data-layer="user-experience">
+                <span>User Experience</span>
+                <span class="pill-dot">✦</span>
+              </div>
+              <div class="stack-label-pill" data-layer="intelligent-systems">
+                <span>Intelligent Systems</span>
+                <span class="pill-dot">✦</span>
+              </div>
+              <div class="stack-label-pill active" data-layer="scalable-architecture">
+                <span>Scalable Architecture</span>
+                <span class="pill-dot">✦</span>
+              </div>
+              <div class="stack-label-pill" data-layer="real-world-impact">
+                <span>Real-World Impact</span>
+                <span class="pill-dot">✦</span>
+              </div>
+            </div>
+
+            <div class="stack-diagram-wrap" id="stackDiagramWrap">
+              <img src="assets/layer_stack_diagram.png" alt="Eudaimix 4-Layer Architecture Stack" class="stack-diagram-img" id="stackDiagramImg">
+              <div class="stack-scanner-line" id="stackScannerLine"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         People Behind Eudaimix Section (Team Member Preview)
+         ========================================================================== -->
+    <section class="section-people" id="people">
+      <div class="container">
+        <div class="people-grid">
+          <div class="people-content">
+            <span class="category-tag">OUR TEAM</span>
+            <h2 class="people-title">The People Behind Eudaimix</h2>
+            <p class="people-subtitle">
+              Engineers, researchers, and product architects united by a passion for solving complex computational challenges.
+            </p>
+
+            <a href="team.html" class="btn-primary" id="viewFullTeamBtn">
+              Meet All Team Members
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+
+          <!-- Reusable 3D Flip Card Grid Component Container (Render limit 3) -->
+          <div class="team-flip-grid" data-limit="3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Call to Action Banner Section
+         ========================================================================== -->
+    <section class="section-cta" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-content">
+            <h2>
+              Ready to build something<br>
+              <span class="highlight-orange">extraordinary together?</span>
+            </h2>
+            <p>Tell us about your project vision or technical challenges.</p>
+          </div>
+
+          <button class="btn-primary trigger-build-modal" id="ctaBannerBtn">
+            Let's Build Together
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <a href="index.html" class="brand-logo" id="footerBrandLogo">
+        <img src="assets/eudaimix_logo_icon_clean.png" alt="EudaiMix Logo" class="brand-logo-img">
+        <div class="brand-text-wrap">
+          <span class="brand-name">EudaiMix</span>
+          <span class="brand-subtext">SINCE 2026</span>
+        </div>
+      </a>
+
+      <ul class="footer-links">
+        <li><a href="#work" class="footer-link">Work</a></li>
+        <li><a href="#approach" class="footer-link">About Us</a></li>
+        <li><a href="team.html" class="footer-link">People</a></li>
+        <li><a href="#contact" class="footer-link">Contact</a></li>
+      </ul>
+
+      <div class="footer-socials">
+        <a href="#" class="social-icon-btn" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-icon-btn" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+        </a>
+        <a href="#" class="social-icon-btn" aria-label="Email Contact">✉</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Modals
+       ========================================================================== -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <h3 class="modal-title">Let's Build Together</h3>
+      <p class="modal-desc">Fill out the form below and our engineering team will get back to you within 24 hours.</p>
+
+      <form id="contactForm">
+        <div class="form-group">
+          <label class="form-label" for="formName">Your Name</label>
+          <input type="text" id="formName" class="form-input" placeholder="e.g. Alex Morgan" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="formEmail">Email Address</label>
+          <input type="email" id="formEmail" class="form-input" placeholder="alex@company.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="formProject">Project Vision / Details</label>
+          <textarea id="formProject" class="form-textarea" rows="4" placeholder="Tell us about the software or AI system you want to build..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="contactFormSubmit">Send Inquiry →</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="actionDemoModal">
+    <div class="modal-content" style="text-align: center;">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <h3 class="modal-title">Engineering Methodology</h3>
+      <p class="modal-desc">How Eudaimix transforms complex challenges into production software.</p>
+      
+      <div style="padding: 1.5rem; background: rgba(5, 10, 20, 0.6); border-radius: var(--radius-md); border: 1px solid rgba(255, 107, 0, 0.2); margin-bottom: 1.5rem; text-align: left;">
+        <h4 style="color: var(--accent-orange); font-size: 1rem; margin-bottom: 0.5rem;">✦ Architecture First Strategy</h4>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+          Every project begins with rigorous data modeling, latency constraint analysis, and distributed system design before writing a single line of production code.
+        </p>
+      </div>
+
+      <button class="btn-submit trigger-build-modal" onclick="closeAllModals(); openModal(document.getElementById('contactModal'));">Start A Project With Us →</button>
+    </div>
+  </div>
+
+  <!-- Interactive Project Details Modal -->
+  <div class="modal-overlay" id="projectDetailsModal">
+    <div class="modal-content modal-content-large">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <div id="projectModalBody">
+        <!-- Injected via main.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=20260728_v3"></script>
+</body>
+</html>

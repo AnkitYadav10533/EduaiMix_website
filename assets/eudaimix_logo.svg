@@ -1,0 +1,8 @@
+<svg viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left Tail Wing -->
+  <path d="M 15 54 L 54 35 L 34 72 Z" fill="#38BDF8" opacity="0.95" />
+  <!-- Center Shadow Fold -->
+  <path d="M 34 72 L 105 28 L 54 52 Z" fill="#1D4ED8" opacity="0.9" />
+  <!-- Upper Main Wing -->
+  <path d="M 54 35 L 105 28 L 68 78 Z" fill="#60A5FA" opacity="0.95" />
+</svg>

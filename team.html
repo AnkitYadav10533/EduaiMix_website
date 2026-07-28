@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Meet The Team — EudaiMix Computer Science Engineers & Researchers</title>
+  <meta name="description" content="Meet the team of computer science engineers, AI researchers, and systems architects driving innovation at EudaiMix.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Specific styles for Team Details Page */
+    .team-hero {
+      padding-top: 8.5rem;
+      padding-bottom: 4rem;
+      position: relative;
+      background: radial-gradient(circle at 70% 30%, rgba(255, 107, 0, 0.15), transparent 60%),
+                  linear-gradient(180deg, #050A14 0%, #09101F 100%);
+      text-align: center;
+    }
+
+    .team-hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+
+    .team-hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.65;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      background: rgba(13, 22, 41, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .stat-box h3 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent-orange);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .section-team-grid {
+      padding: 5rem 0;
+    }
+
+    /* Culture Section */
+    .section-culture {
+      padding: 5rem 0;
+      background: var(--bg-dark-secondary);
+    }
+
+    .culture-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .culture-card {
+      background: var(--bg-card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.6rem;
+      transition: all var(--transition-fast);
+    }
+
+    .culture-card:hover {
+      border-color: var(--accent-orange);
+      transform: translateY(-4px);
+    }
+
+    .culture-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 107, 0, 0.12);
+      color: var(--accent-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .culture-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .culture-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1024px) {
+      .culture-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .team-hero {
+        padding-top: 7rem;
+      }
+      .culture-grid, .stats-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3D Scroll-Linked Flying Logo Overlay (Plane Only) -->
+  <div class="scroll-flight-container" id="scrollFlightContainer" aria-hidden="true">
+    <img src="assets/eudaimix_logo_icon_clean.png" alt="Flying Logo" class="scroll-flying-plane" id="scrollFlyingPlane">
+  </div>
+
+  <!-- ==========================================================================
+       Header / Navigation
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo" id="headerBrandLogo">
+        <img src="assets/eudaimix_logo_icon_clean.png" alt="EudaiMix Logo" class="brand-logo-img">
+        <div class="brand-text-wrap">
+          <span class="brand-name">EudaiMix</span>
+          <span class="brand-subtext">SINCE 2026</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html#work" class="nav-link">Work</a></li>
+          <li><a href="index.html#approach" class="nav-link">About Us</a></li>
+          <li><a href="team.html" class="nav-link active">People</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="btn-primary trigger-build-modal" id="headerCtaBtn">
+        Let's Build Together
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer Overlay -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <ul class="mobile-drawer-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#approach">About Us</a></li>
+      <li><a href="team.html" class="active">People</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+
+    <button class="btn-primary trigger-build-modal" style="width: 100%;">
+      Let's Build Together →
+    </button>
+  </div>
+
+  <main>
+    <!-- ==========================================================================
+         Team Details Hero Section
+         ========================================================================== -->
+    <section class="team-hero">
+      <div class="container">
+        <div style="margin-bottom: 1.5rem;">
+          <a href="index.html" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.88rem; font-weight: 500;">
+            ← Back to Home
+          </a>
+        </div>
+
+        <span class="category-tag">THE PEOPLE BEHIND EUDAIMIX</span>
+        <h1 class="team-hero-title">
+          Meet the Minds Building<br>
+          <span class="highlight-orange">Intelligent Systems.</span>
+        </h1>
+        <p class="team-hero-subtitle">
+          We are a team of computer science engineers, AI researchers, and systems architects dedicated to building software that solves real-world problems.
+        </p>
+
+        <div class="stats-bar">
+          <div class="stat-box">
+            <h3>15+</h3>
+            <p>Core Engineers & Researchers</p>
+          </div>
+          <div class="stat-box">
+            <h3>100%</h3>
+            <p>CS Engineering Graduates</p>
+          </div>
+          <div class="stat-box">
+            <h3>24+</h3>
+            <p>Enterprise AI Deployments</p>
+          </div>
+          <div class="stat-box">
+            <h3>99.99%</h3>
+            <p>Production System Reliability</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Realistic 3D Circular Orbit Carousel Section
+         ========================================================================== -->
+    <section class="section-orbit-team">
+      <div class="container">
+        <div style="text-align: center; max-width: 640px; margin: 0 auto;">
+          <span class="category-tag">REALISTIC 3D TEAM CAROUSEL</span>
+          <h2 style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700;">
+            Continuous 3D Orbit Carousel
+          </h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.4rem;">
+            Experience our team floating in true 3D space with depth-of-field blur. Click any card to bring it forward.
+          </p>
+        </div>
+
+        <!-- True 3D Orbit Stage Container -->
+        <div class="orbit-stage-3d" id="orbitStage3D"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Team Members Grid Section (Responsive 3D Flip Flashcards)
+         ========================================================================== -->
+    <section class="section-team-grid">
+      <div class="container">
+        <div style="text-align: center; max-width: 600px; margin: 0 auto 1rem;">
+          <span class="category-tag">OUR LEADERSHIP & ENGINEERS</span>
+          <h2 style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700;">
+            Expertise Across Every Layer
+          </h2>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.4rem;">
+            Hover or tap to flip each 3D flashcard and discover bio, skills & social profiles.
+          </p>
+        </div>
+
+        <!-- 3D Flip Card Component Container (Renders all team members in 4-2-1 grid) -->
+        <div class="team-flip-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Engineering Culture & Principles Section
+         ========================================================================== -->
+    <section class="section-culture">
+      <div class="container">
+        <div style="text-align: center; max-width: 640px; margin: 0 auto 1rem;">
+          <span class="category-tag">OUR PRINCIPLES</span>
+          <h2 style="font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700;">
+            Driven by Engineering Excellence
+          </h2>
+        </div>
+
+        <div class="culture-grid">
+          <div class="culture-card">
+            <div class="culture-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h4>Engineering Rigor</h4>
+            <p>Every algorithm and architecture design undergoes strict benchmark testing and peer code review.</p>
+          </div>
+
+          <div class="culture-card">
+            <div class="culture-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <h4>Human Alignment</h4>
+            <p>We build artificial intelligence that amplifies human intent rather than replacing human agency.</p>
+          </div>
+
+          <div class="culture-card">
+            <div class="culture-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h4>Relentless Speed</h4>
+            <p>Iterating rapidly from initial architectural design to enterprise-grade production deployment.</p>
+          </div>
+
+          <div class="culture-card">
+            <div class="culture-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h4>Zero-Trust Security</h4>
+            <p>Data privacy, confidential GPU computing, and strict security compliance built into every layer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Call to Action Banner Section
+         ========================================================================== -->
+    <section class="section-cta">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-content">
+            <h2>
+              Want to Build the<br>
+              <span class="highlight-orange">Future</span> With Us?
+            </h2>
+            <p>We are always looking for exceptional computer science talent and visionary partners.</p>
+          </div>
+
+          <button class="btn-primary trigger-build-modal" id="teamCtaBtn">
+            Join Our Team / Get In Touch
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <a href="index.html" class="brand-logo" id="footerBrandLogo">
+        <img src="assets/eudaimix_logo_icon_clean.png" alt="EudaiMix Logo" class="brand-logo-img">
+        <div class="brand-text-wrap">
+          <span class="brand-name">EudaiMix</span>
+          <span class="brand-subtext">SINCE 2026</span>
+        </div>
+      </a>
+
+      <ul class="footer-links">
+        <li><a href="index.html#work" class="footer-link">Work</a></li>
+        <li><a href="index.html#approach" class="footer-link">About Us</a></li>
+        <li><a href="team.html" class="footer-link">People</a></li>
+        <li><a href="index.html#contact" class="footer-link">Contact</a></li>
+      </ul>
+
+      <div class="footer-socials">
+        <a href="#" class="social-icon-btn" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-icon-btn" aria-label="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+        </a>
+        <a href="#" class="social-icon-btn" aria-label="Email Contact">✉</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Modals
+       ========================================================================== -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+      <h3 class="modal-title">Get In Touch</h3>
+      <p class="modal-desc">Connect with our engineering team or explore career opportunities.</p>
+
+      <form id="contactForm">
+        <div class="form-group">
+          <label class="form-label" for="formName">Your Name</label>
+          <input type="text" id="formName" class="form-input" placeholder="e.g. Alex Morgan" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="formEmail">Email Address</label>
+          <input type="email" id="formEmail" class="form-input" placeholder="alex@company.com" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="formProject">Message / Inquiry</label>
+          <textarea id="formProject" class="form-textarea" rows="4" placeholder="Tell us about your project or role interest..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="contactFormSubmit">Send Inquiry →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=20260728_v3"></script>
+</body>
+</html>
